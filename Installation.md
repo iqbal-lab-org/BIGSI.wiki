@@ -1,3 +1,7 @@
+# Table of Content
+1. [Mac](#Mac)
+2. [Linux](#Linux)
+
 # Mac
 
 ### 1. Requirements
