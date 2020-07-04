@@ -1,6 +1,7 @@
 # Table of Content
 1. [Mac](#Mac)
 2. [Linux](#Linux)
+3. [Docker](#Docker)
 
 # Mac
 
@@ -49,4 +50,12 @@ cd BIGSI
 pip3 install -r requirements.txt
 pip3 install -r optional-requirements.txt
 pip3 install .
+```
+
+# Docker
+
+Quickstart with docker
+```
+docker pull phelimb/bigsi
+docker run phelimb/bigsi bigsi --help
 ```
