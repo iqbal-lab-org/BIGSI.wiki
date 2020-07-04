@@ -6,11 +6,8 @@ mccortex/bin/mccortex31 build -k 31 -s test2 -1 example-data/kmers.txt example-d
 ```
 ### 2. Create the BIGSI config files
 
-Choosing BIGSI parameters
-
-See https://bigsi.readme.io/docs/choosing-bigsi-parameters to decide on parameters k, m and h.
-
 Below are three example configs to get you started with your preferred key value store berkeleyDB, rocksDB, or redis.
+See https://github.com/iqbal-lab-org/BIGSI/wiki/Choosing-BIGSI-Parameters to decide on parameters k, m and h.
 
 berkeleydb.yaml
 ```
