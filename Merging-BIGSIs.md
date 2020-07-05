@@ -10,6 +10,9 @@ The above method for merging two BIGSIs are slow and each time you can only merg
 
 We have extended the constructing process and made it more time and space efficient and hence more scalable. Through this new method, starting with a file for each sample that contains the bloom filters, you can merge these bloom filters into bloom matrices. Then you can construct a BIGSI from multiple merged bloom matrices.
 
+### Prerequisite
+The bloom filters for each sample should have already produced. If not, please refer to https://github.com/iqbal-lab-org/BIGSI/wiki/Constructing-a-BIGSI for how to construct bloom filters for each sample.
+
 ### Merge the bloom filters into bloom matrices
 1. Decide how many samples you want to merge per run. The ideal number is hundreds.
 2. Prepare input files. Each input file should contain two columns, separated by tab. The first column is the absolute file paths to the blooms. The second column is the corresponding sample names.
