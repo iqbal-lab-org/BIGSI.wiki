@@ -10,7 +10,7 @@ To install Berkeley-DB with brew:
 
     brew install berkeley-db4
     pip3 install cython
-    BERKELEYDB_DIR=/usr/local/opt/berkeley-db4/ pip3 install bsddb3
+    BERKELEYDB_DIR=/usr/local/opt/berkeley-db\@4/ pip3 install bsddb3
 
 To install python rockdb backend follow instructions at https://github.com/twmht/python-rocksdb
 
@@ -56,6 +56,6 @@ pip3 install .
 
 Quickstart with docker
 ```
-docker pull phelimb/bigsi
-docker run phelimb/bigsi bigsi --help
+docker pull iqballab/bigsi
+docker run iqballab/bigsi bigsi --help
 ```
