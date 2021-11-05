@@ -66,11 +66,8 @@ bigsi search CGGCGAGGAAGCGTTAAATCTCTTTCTGACG
 ```
 ### If you've installed with docker
 ```
-PWD=`pwd`
-
-docker run -v $PWD/example-data:/data iqballab/bigsi:latest bigsi bloom --config /data/configs/berkeleydb.yaml /data/test1.ctx /data/test1.bloom    
-docker run -v $PWD/example-data:/data iqballab/bigsi:latest bigsi bloom --config /data/configs/berkeleydb.yaml /data/test1.ctx /data/test2.bloom
-
-docker run -v $PWD/example-data:/data iqballab/bigsi:latest bigsi build --config /data/configs/berkeleydb.yaml -b /data/test1.bloom -b /data/test2.bloom -s s1 -s s2
-docker run -v $PWD/example-data:/data iqballab/bigsi:latest bigsi search --config /data/configs/berkeleydb.yaml CGGCGAGGAAGCGTTAAATCTCTTTCTGACG
+docker run -v $PWD:/data iqballab/bigsi:latest bigsi bloom --config example-data/configs/berkeleydb.yaml example-data/test1.ctx /data/test1.bloom
+docker run -v $PWD:/data iqballab/bigsi:latest bigsi bloom --config example-data/configs/berkeleydb.yaml example-data/test2.ctx /data/test2.bloom
+docker run -v $PWD:/data iqballab/bigsi:latest bigsi build --config example-data/configs/berkeleydb.yaml -b /data/test1.bloom -b /data/test2.bloom -s s1 -s s2
+docker run -v $PWD:/data iqballab/bigsi:latest bigsi search --config example-data/configs/berkeleydb.yaml CGGCGAGGAAGCGTTAAATCTCTTTCTGACG
 ```
