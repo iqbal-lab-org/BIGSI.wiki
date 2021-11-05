@@ -51,14 +51,14 @@ storage-config:
 
 ### 3. Construct the bloom filters
 ```
-export BIGSI_CONFIG=example-data/configs/rocks.yaml ## set the config path, or use --config
+export BIGSI_CONFIG=example-data/configs/berkeleydb.yaml ## set the config path, or use --config
 
 bigsi bloom example-data/test1.ctx example-data/test1.bloom
 bigsi bloom example-data/test2.ctx example-data/test2.bloom
 ```
 ### 4. Insert the bloom filters into the index
 ```
-bigsi build  example-data/test1.bloom example-data/test2.bloom -s s1 -s s2
+bigsi build -b example-data/test1.bloom -b example-data/test2.bloom -s s1 -s s2
 ```
 ### 5. Query the index
 ```
@@ -68,9 +68,9 @@ bigsi search CGGCGAGGAAGCGTTAAATCTCTTTCTGACG
 ```
 PWD=`pwd`
 
-docker run -v $PWD/example-data:/data phelimb/bigsi:63768c2 bigsi bloom --config /data/configs/berkeleydb.yaml /data/test1.ctx /data/test1.bloom    
-docker run -v $PWD/example-data:/data phelimb/bigsi:63768c2 bigsi bloom --config /data/configs/berkeleydb.yaml /data/test1.ctx /data/test2.bloom
+docker run -v $PWD/example-data:/data iqballab/bigsi:latest bigsi bloom --config /data/configs/berkeleydb.yaml /data/test1.ctx /data/test1.bloom    
+docker run -v $PWD/example-data:/data iqballab/bigsi:latest bigsi bloom --config /data/configs/berkeleydb.yaml /data/test1.ctx /data/test2.bloom
 
-docker run -v $PWD/example-data:/data phelimb/bigsi:63768c2 bigsi build --config /data/configs/berkeleydb.yaml /data/test1.bloom /data/test2.bloom -s s1 -s s2
-docker run -v $PWD/example-data:/data phelimb/bigsi:63768c2 bigsi search --config /data/configs/berkeleydb.yaml CGGCGAGGAAGCGTTAAATCTCTTTCTGACG
+docker run -v $PWD/example-data:/data iqballab/bigsi:latest bigsi build --config /data/configs/berkeleydb.yaml -b /data/test1.bloom -b /data/test2.bloom -s s1 -s s2
+docker run -v $PWD/example-data:/data iqballab/bigsi:latest bigsi search --config /data/configs/berkeleydb.yaml CGGCGAGGAAGCGTTAAATCTCTTTCTGACG
 ```
